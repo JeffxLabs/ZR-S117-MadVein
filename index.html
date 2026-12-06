@@ -1,174 +1,43 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>S117 Mad Vein Leaderboards</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redirecting to ZR-117 Mad Vein Intel</title>
+  <link rel="canonical" href="https://jeffxlabs.github.io/ZR-117/mad-vein/">
+  <meta http-equiv="refresh" content="0; url=https://jeffxlabs.github.io/ZR-117/mad-vein/">
+  <script>
+    (function () {
+      var target = "https://jeffxlabs.github.io/ZR-117/mad-vein/" + (window.location.search || "") + (window.location.hash || "");
+      window.location.replace(target);
+    })();
+  </script>
   <style>
-    :root { --bg:#0c1117; --card:#161b22; --line:#293241; --text:#e6edf3; --muted:#91a0b3; --accent:#f97316; --good:#10b981; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
-    .wrap { max-width:1100px; margin:0 auto; padding:20px 16px 48px; }
-    h1 { margin:0 0 6px; font-size:1.75rem; }
-    .sub { color:var(--muted); font-size:0.95rem; margin-bottom:16px; }
-    .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
-    select, input, button, a.btn { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:0.9rem; text-decoration:none; cursor:pointer; }
-    button.active { background:var(--accent); border-color:var(--accent); color:#0b0f14; font-weight:700; }
-    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:16px; }
-    .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; }
-    .stat .k { color:var(--muted); font-size:0.78rem; text-transform:uppercase; }
-    .stat .v { font-size:1.3rem; font-weight:700; margin-top:4px; }
-    .table-wrap { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:auto; }
-    table { width:100%; border-collapse:collapse; font-size:0.9rem; }
-    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
-    th { color:var(--muted); font-weight:600; background:#12171f; position:sticky; top:0; }
-    tr:hover td { background:#1c232d; }
-    .tag { display:inline-block; padding:2px 6px; border-radius:6px; background:#232c3a; font-family:ui-monospace, monospace; font-size:0.8rem; margin-right:6px; }
-    .srv { color:var(--good); font-weight:600; }
+    :root { color-scheme: dark; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: #000000; color: #f2f2f2;
+      font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .box {
+      max-width: 440px; padding: 24px 28px; border-radius: 14px;
+      background: #0a0a0a; border: 1px solid #1f1f1f; text-align: center;
+    }
+    h1 { margin: 0 0 8px; font-size: 18px; }
+    p { margin: 0 0 16px; color: #a3a3a3; font-size: 14px; }
+    a {
+      display: inline-block; padding: 9px 16px; border-radius: 8px;
+      background: #121212; border: 1px solid #2e2e2e; color: #5fd0e8;
+      font-weight: 600; text-decoration: none;
+    }
+    a:hover { border-color: #5fd0e8; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>S117 Mad Vein Leaderboards</h1>
-    <div class="sub" id="subtitle">Volcano Contest · Round 1, Round 2 &amp; Combined Best</div>
-    <div class="bar">
-      <select id="eventSelect"></select>
-      <button id="boardPersonal" class="active">Personal</button>
-      <button id="boardAlliance">Alliance</button>
-      <button id="roundBest" class="active">Best of Rounds</button>
-      <button id="round1">Round 1</button>
-      <button id="round2">Round 2</button>
-      <select id="serverFilter"><option value="">All Servers</option></select>
-      <input id="searchBox" type="search" placeholder="Search commander / tag / alliance…" style="flex:1;min-width:180px" />
-      <a id="csvLink" class="btn" href="#">CSV</a>
-    </div>
-    <div class="stats" id="stats"></div>
-    <div class="table-wrap">
-      <table>
-        <thead id="thead"></thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
+  <div class="box">
+    <h1>Mad Vein Moved to ZR-117</h1>
+    <p>Redirecting to the unified ZR-117 Mad Vein leaderboard and roster-linked analytics…</p>
+    <a href="https://jeffxlabs.github.io/ZR-117/mad-vein/">Open Mad Vein Intel</a>
   </div>
-  <script src="events/manifest.js"></script>
-  <script>
-  (function(){
-    const manifest = (window.MAD_VEIN_MANIFEST && window.MAD_VEIN_MANIFEST.events) || [];
-    const sel = document.getElementById('eventSelect');
-    const srvSel = document.getElementById('serverFilter');
-    const search = document.getElementById('searchBox');
-    let board = 'personal';
-    let roundMode = 'best';
-    let currentData = null;
-
-    if (!manifest.length) {
-      document.getElementById('tbody').innerHTML = '<tr><td colspan="6">No Mad Vein captures published yet.</td></tr>';
-      return;
-    }
-
-    manifest.forEach(e => {
-      const opt = document.createElement('option');
-      opt.value = e.event_id;
-      opt.textContent = e.event_id + (e.group_servers?.length ? ' (' + e.group_servers.map(s=>'S'+s).join(' vs ') + ')' : '');
-      sel.appendChild(opt);
-    });
-
-    function setActive(group, activeId) {
-      group.forEach(id => document.getElementById(id).classList.toggle('active', id === activeId));
-    }
-    document.getElementById('boardPersonal').onclick = () => { board = 'personal'; setActive(['boardPersonal','boardAlliance'],'boardPersonal'); render(); };
-    document.getElementById('boardAlliance').onclick = () => { board = 'alliance'; setActive(['boardPersonal','boardAlliance'],'boardAlliance'); render(); };
-    document.getElementById('roundBest').onclick = () => { roundMode = 'best'; setActive(['roundBest','round1','round2'],'roundBest'); render(); };
-    document.getElementById('round1').onclick = () => { roundMode = '1'; setActive(['roundBest','round1','round2'],'round1'); render(); };
-    document.getElementById('round2').onclick = () => { roundMode = '2'; setActive(['roundBest','round1','round2'],'round2'); render(); };
-    srvSel.onchange = render;
-    search.oninput = render;
-
-    function loadEvent(eventId) {
-      window.MAD_VEIN_EVENTS = window.MAD_VEIN_EVENTS || {};
-      if (window.MAD_VEIN_EVENTS[eventId]) {
-        onLoaded(window.MAD_VEIN_EVENTS[eventId]);
-        return;
-      }
-      const s = document.createElement('script');
-      s.src = 'events/' + encodeURIComponent(eventId) + '/event_data.js';
-      s.onload = () => onLoaded(window.MAD_VEIN_EVENTS[eventId]);
-      document.head.appendChild(s);
-    }
-
-    function onLoaded(ev) {
-      currentData = ev;
-      if (!ev) return;
-      const oldSrv = srvSel.value;
-      srvSel.innerHTML = '<option value="">All Servers</option>';
-      const srvs = new Set(ev.group_servers || []);
-      (ev.best_personal || []).forEach(r => { if (r.server) srvs.add(r.server); });
-      (ev.best_alliances || []).forEach(r => { if (r.server) srvs.add(r.server); });
-      Array.from(srvs).sort().forEach(s => {
-        const o = document.createElement('option');
-        o.value = s; o.textContent = 'Server ' + s;
-        srvSel.appendChild(o);
-      });
-      if (srvs.has(oldSrv)) srvSel.value = oldSrv;
-      render();
-    }
-
-    function fmtNum(n) { return (Number(n)||0).toLocaleString(); }
-
-    function render() {
-      if (!currentData) return;
-      const ev = currentData;
-      const eid = ev.event_id;
-      document.getElementById('subtitle').textContent = 'Event ' + eid + ' · Matched Servers: ' + ((ev.group_servers||[]).map(s=>'S'+s).join(', ') || '—') + ' · Updated ' + (ev.updated_at||'');
-      document.getElementById('csvLink').href = 'events/' + encodeURIComponent(eid) + '/' + (board === 'personal' ? 'personal_rankings.csv' : 'alliance_rankings.csv');
-
-      let rows = [];
-      if (roundMode === 'best') {
-        rows = board === 'personal' ? (ev.best_personal || []) : (ev.best_alliances || []);
-      } else {
-        const list = board === 'personal' ? (ev.personal_rounds || []) : (ev.alliance_rounds || []);
-        const found = list.find(r => String(r.round) === roundMode);
-        rows = (found && found.rows) || [];
-      }
-
-      const srv = srvSel.value;
-      const q = (search.value || '').trim().toLowerCase();
-      const filtered = rows.filter(r => {
-        if (srv && String(r.server) !== srv) return false;
-        if (!q) return true;
-        return [r.player, r.tag, r.alliance_name, r.leader_name, r.server].some(v => String(v||'').toLowerCase().includes(q));
-      });
-
-      document.getElementById('stats').innerHTML = [
-        ['Activity ID', ev.activity_id || '—'],
-        ['Stage', ev.stage || '—'],
-        ['Showing Rows', fmtNum(filtered.length)],
-        ['Unique Commanders', fmtNum(ev.unique_players)],
-        ['Unique Alliances', fmtNum(ev.unique_alliances)]
-      ].map(([k,v]) => '<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>').join('');
-
-      const thead = document.getElementById('thead');
-      const tbody = document.getElementById('tbody');
-      if (board === 'personal') {
-        thead.innerHTML = '<tr><th>Rank</th><th>Commander</th><th>Alliance</th><th>Server</th><th>Jutium Coins</th><th>Power</th><th>Kills</th></tr>';
-        tbody.innerHTML = filtered.slice(0, 500).map(r =>
-          '<tr><td>#'+r.rank+'</td><td>'+esc(r.player)+'</td><td>'+(r.tag?'<span class="tag">['+esc(r.tag)+']</span>':'')+esc(r.alliance_name)+'</td><td class="srv">S'+esc(r.server)+'</td><td>'+fmtNum(r.score)+'</td><td>'+fmtNum(r.power)+'</td><td>'+fmtNum(r.kills)+'</td></tr>'
-        ).join('') || '<tr><td colspan="7">No matching personal rankings.</td></tr>';
-      } else {
-        thead.innerHTML = '<tr><th>Rank</th><th>Alliance</th><th>Leader</th><th>Server</th><th>Jutium Coins</th></tr>';
-        tbody.innerHTML = filtered.slice(0, 500).map(r =>
-          '<tr><td>#'+r.rank+'</td><td>'+(r.tag?'<span class="tag">['+esc(r.tag)+']</span>':'')+esc(r.alliance_name)+'</td><td>'+esc(r.leader_name)+'</td><td class="srv">S'+esc(r.server)+'</td><td>'+fmtNum(r.score)+'</td></tr>'
-        ).join('') || '<tr><td colspan="5">No matching alliance rankings.</td></tr>';
-      }
-    }
-
-    function esc(s) {
-      return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    }
-
-    sel.onchange = () => loadEvent(sel.value);
-    loadEvent(manifest[0].event_id);
-  })();
-  </script>
 </body>
 </html>

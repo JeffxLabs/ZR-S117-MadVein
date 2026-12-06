@@ -1,6 +1,8 @@
-# ZR-S117-MadVein
+# ZR-S117-MadVein (Moved)
 
-Automated Mad Vein (`Volcano`) Round 1 & Round 2 personal and alliance leaderboard tracker for S117, captured directly from Z-Route via ApparatchikBridge and published to GitHub Pages.
+The Mad Vein (`Volcano`) leaderboard dashboard and automated publishing pipeline have moved into **[JeffxLabs/ZR-117](https://github.com/JeffxLabs/ZR-117)** alongside Capitol Frenzy and Server Alliance Rosters.
 
-- **Dashboard:** https://jeffxlabs.github.io/ZR-S117-MadVein/
-- **Pipeline:** `pipeline/publish_mad_vein.py --from-file <capture.json> --date YYYY-MM-DD`
+- **New Dashboard:** https://jeffxlabs.github.io/ZR-117/mad-vein/
+- **Pipeline:** `JeffxLabs/ZR-117/pipeline/publish_mad_vein.py`
+
+This repository remains active solely as a redirect from `https://jeffxlabs.github.io/ZR-S117-MadVein/` to preserve existing bookmarks and links.
